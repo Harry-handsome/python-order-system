@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>結帳</title>
+</head>
+
+<body>
+    <a href="/">返回</a>
+    {% if not order_items %}
+        <h1>您還沒有點餐喔喔喔喔~~~</h1>
+    {% else %}
+        {% for name, value in order_items.items()%}
+        <p>{{name}} : {{value}} 份</p>
+        {% endfor %}
+        <p>總金額為 : {{total}}</p>
+    {% endif %}
+    
+</body>
+
+</html>

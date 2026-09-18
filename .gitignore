@@ -1,0 +1,8 @@
+__pycache__/
+*.pyc
+.pytest_cache/
+Menu.db
+*.bak
+
+# 聊天紀錄（本機學習筆記，不公開）
+docs/

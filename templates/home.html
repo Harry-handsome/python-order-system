@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>勝哥點餐系統</title>
+</head>
+
+<body>
+    <h1>MENU</h1>
+    <form action="/order" method="post">
+        {% for cate, value in menu_data.items()%}
+        <h2>{{cate}}</h2>
+        {% for name, price in value%}
+        <label>
+            <span>{{name}}:{{price}}</span>
+            <input type="number" name="{{name}}" value="0" min="0">
+        </label>
+        {% endfor%}
+        {% endfor%}
+        <button type="submit">送出訂單</button>
+    </form>
+</body>
+
+</html>
