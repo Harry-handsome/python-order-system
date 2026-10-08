@@ -1,14 +1,12 @@
-import os
-
 from flask import Flask, redirect, render_template, request, session, url_for
 
+import config
 import menu
 
 app = Flask(__name__)
 
-# 透過os.environ.get("亂數變數名稱","沒有亂數變數則創建") 讀取亂數密鑰
-# 目前亂數為開發預設值，正式開發必須由環境變數提供
-app.secret_key = os.environ.get("SECRET_KEY", "dev-only-do-not-use-in-production")
+# 金鑰在 config.py 讀取環境變數，開發有預設值、正式環境必須由環境變數提供
+app.secret_key = config.SECRET_KEY
 
 
 @app.route("/")

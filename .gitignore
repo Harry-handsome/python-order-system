@@ -5,4 +5,6 @@ Menu.db
 *.bak
 
 # 聊天紀錄（本機學習筆記，不公開）
-docs/
+# 注意：專案文件放在 docs/，那是要進版控的
+.chatlogs/
+.ruff_cache/

@@ -1,7 +1,7 @@
 import sqlite3
-from pathlib import Path
 
-DB_PATH = Path(__file__).parent / "Menu.db"
+from config import DB_PATH
+
 conn = sqlite3.connect(DB_PATH)
 cur = conn.cursor()
 m = {

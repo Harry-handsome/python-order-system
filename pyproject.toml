@@ -1,0 +1,8 @@
+[tool.pytest.ini_options]
+# 測試移到 tests/ 之後，仍要能 import 專案根目錄的模組
+pythonpath = ["."]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 88
+extend-exclude = [".chatlogs"]
