@@ -3,7 +3,7 @@ from waiter import Waiter
 
 def test_order():
     waiter = Waiter()
-    food = {"french fries": 2, "milk": 3}
+    food = {"松露薯條": 2, "冰鎮鮮乳": 3}
     assert waiter.order(food) == 360
 
 
@@ -11,4 +11,4 @@ def test_menuInfo(capsys):
     waiter = Waiter()
     waiter.menuInfo()
     captured = capsys.readouterr()
-    assert "french fries" in captured.out
+    assert "松露薯條" in captured.out

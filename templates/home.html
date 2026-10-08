@@ -12,9 +12,10 @@
     <form action="/order" method="post">
         {% for cate, value in menu_data.items()%}
         <h2>{{cate}}</h2>
-        {% for name, price in value%}
+        {% for name, price, description in value%}
         <label>
             <span>{{name}}:{{price}}</span>
+            <span>{{description}}</span>
             <input type="number" name="{{name}}" value="0" min="0">
         </label>
         {% endfor%}

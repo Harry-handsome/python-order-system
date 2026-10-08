@@ -28,12 +28,12 @@ class Menu:
     def group_by_category(self):
         conn = sqlite3.connect(DB_PATH)
         cur = conn.cursor()
-        cur.execute("SELECT category, name, price FROM menu_items")
+        cur.execute("SELECT category, name, price, description FROM menu_items")
         cate = {}
         rows = cur.fetchall()
         conn.close()
 
-        for category, name, price in rows:
+        for category, name, price, description in rows:
             cate.setdefault(category, [])
-            cate[category].append((name, price))
+            cate[category].append((name, price, description))
         return cate

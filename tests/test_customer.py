@@ -11,14 +11,14 @@ def test_init_stores_attributes():
 
 def test_change_to_orderlist():
     customer = Customer("Amy", "0912345678", "Taipei")
-    order_items = ["french fries", "2", "milk", "3"]
-    assert customer.change_to_orderlist(order_items) == {"french fries": 2, "milk": 3}
+    order_items = ["松露薯條", "2", "冰鎮鮮乳", "3"]
+    assert customer.change_to_orderlist(order_items) == {"松露薯條": 2, "冰鎮鮮乳": 3}
 
 
 def test_call_waiter_order_flow(monkeypatch, capsys):
     customer = Customer("Amy", "0912345678", "Taipei")
     waiter = Waiter()
-    answers = iter(["order", "french fries,2,milk,3"])
+    answers = iter(["order", "松露薯條,2,冰鎮鮮乳,3"])
     monkeypatch.setattr("builtins.input", lambda: next(answers))
     call = customer.callWaiter(waiter=waiter)
     captured = capsys.readouterr()
@@ -36,7 +36,7 @@ def test_call_waiter_quit(monkeypatch):
 def test_call_waiter_unknown_item_does_not_crash(monkeypatch, capsys):
     customer = Customer("Amy", "0912345678", "Taipei")
     waiter = Waiter()
-    answers = iter(["order", "pizza,1"])
+    answers = iter(["order", "黃金披薩,1"])
     monkeypatch.setattr("builtins.input", lambda: next(answers))
     result = customer.callWaiter(waiter=waiter)
     captured = capsys.readouterr()

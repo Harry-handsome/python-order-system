@@ -15,9 +15,9 @@ class Waiter:
 
         print("_________________________")
 
-        for cate, foodAndPrice in men.items():
+        for cate, food_Price_description in men.items():
             print(f"|{cate:^23}|")
-            for food, price in foodAndPrice:
+            for food, price, description in food_Price_description:
                 print(f"|{food:16} 1/${price:3}|")
 
         print("_________________________")
